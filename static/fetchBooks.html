@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <title>Books</title>
+    <script>
+        function fetchBooks() {
+            fetch('/books', {method: 'post'}).
+                then(res => res.json()).
+                then(data => {
+                    var jsonArr = data.books;
+                    let i = 0;
+                    let str = '';
+                    while (i < jsonArr.length) {
+                        str = str + jsonArr[i].title + ' by '
+                                  + jsonArr[i].author + '<br>';
+                        i++;
+                    }
+                    document.getElementById("books").innerHTML = str;
+                }).
+                catch(err => {
+                    console.log(err);
+                });
+        }
+    </script>
+
+</head>
+<body>
+<button onclick="fetchBooks()">Show books</button>
+<p id="books">Books will show up if you click the button.</p>
+</body>
+</html>

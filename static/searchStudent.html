@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Search</title>
+    <script>
+        async function findStudent() {
+            let name = document.getElementById("name").value;
+
+            const response = await fetch("/students", {
+                method: "POST",
+                body: new URLSearchParams({
+                    name: name
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                document.getElementById("result").textContent =
+                    data.name + ", GPA: " + data.gpa;
+            } else {
+                document.getElementById("result").textContent =
+                    data.error;
+            }
+        }
+    </script>
+</head>
+<body>
+<h1>Welcome! Search students by name.</h1>
+<form onsubmit="findStudent(); return false;">
+    <input type="text" id="name" required>
+    <input type="submit" value="Search">
+</form>
+
+<p id="result"></p>
+
+</body>
+</html>
